@@ -31,29 +31,45 @@ Inicio → Lista de Tareas → Detalle de Tarea → Editar Tarea
 
 ## Arquitectura
 
-El proyecto sigue **MVVM** con separación por capas:
+El proyecto sigue **MVVM** y está organizado en dos partes:
+
+- **`core`**: lo que comparte toda la app (base de datos, inyección de dependencias y navegación).
+- **`feature/task`**: todo lo de la funcionalidad de tareas, dividido en `domain`, `data` y `presentation`.
 
 ```
 com.example.tareasestudio
-├── data
-│   ├── local        → Room: TareaEntity, TareaDao, AppDatabase
-│   ├── remote       → Firestore: TareaDto, FirestoreTareaDataSource
-│   ├── mapper       → Conversión Entity ↔ Dominio ↔ Dto
-│   └── repository   → TareaRepositoryImpl (Room + Firestore + sincronización)
-├── domain
-│   ├── model        → TareaModel, Prioridad, ResultadoSync
-│   ├── repository   → TareaRepository (interfaz)
-│   └── useCase      → Obtener, Guardar, Eliminar, CambiarEstado, Sincronizar
-├── di               → Módulos de Hilt (Database, Firebase, Repository)
-├── navigation       → Rutas y NavHost
-└── ui
-    ├── screen       → Pantallas completas
-    ├── section      → Partes grandes de cada pantalla
-    ├── composable   → Componentes reutilizables
-    ├── state        → TareaUIState
-    ├── viewModel    → TareaViewModel
-    └── theme        → Colores y tema
+├── MainActivity.kt
+├── TareasApplication.kt          → Punto de entrada de Hilt
+├── core
+│   ├── database                  → AppDatabase (Room)
+│   ├── di                        → DatabaseModule, FirebaseModule, RepositoryModule
+│   └── navigation                → Routes, AppNavigation
+└── feature
+    └── task
+        ├── domain
+        │   ├── model             → TareaModel, Prioridad, ResultadoSync
+        │   ├── repository        → TareaRepository (interfaz)
+        │   └── useCase           → Obtener, Guardar, Eliminar, CambiarEstado, Sincronizar
+        ├── data
+        │   ├── local             → Room: TareaEntity, TareaDao
+        │   ├── remote            → Firestore: TareaDto, FirestoreTareaDataSource
+        │   ├── mapper            → Conversión Entity ↔ Dominio ↔ Dto
+        │   └── repository        → TareaRepositoryImpl (Room + Firestore + sincronización)
+        └── presentation
+            ├── screen            → Pantallas completas
+            ├── section           → Partes grandes de cada pantalla
+            ├── composable        → Componentes reutilizables
+            ├── state             → TareaUIState
+            ├── viewModel         → TareaViewModel
+            └── theme             → Colores, tipografía y tema
 ```
+
+### Regla de dependencias
+
+- `presentation` solo conoce los casos de uso y la interfaz `TareaRepository`.
+- `data` implementa esa interfaz y es la única capa que habla con Room y Firestore.
+- `domain` no depende de Android, Room ni Firebase.
+- Hilt conecta la interfaz con su implementación (`RepositoryModule`).
 
 ## ¿Cómo funciona la sincronización?
 
@@ -90,3 +106,4 @@ com.example.tareasestudio
 | `feature/arquitectura-room` | Configuración de Gradle, Hilt, capa de dominio y Room |
 | `feature/firebase-sync` | Firebase Auth, Firestore y sincronización |
 | `feature/ui-tareas` | Pantallas, componentes, navegación y ViewModel |
+| `refactor/estructura-core-feature` | Reorganización de carpetas en `core` y `feature/task` |

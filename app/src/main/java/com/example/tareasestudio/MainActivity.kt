@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.example.tareasestudio.navigation.AppNavigation
-import com.example.tareasestudio.ui.theme.TareasEstudioTheme
+import com.example.tareasestudio.core.navigation.AppNavigation
+import com.example.tareasestudio.feature.task.presentation.theme.TareasEstudioTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

@@ -1,15 +1,26 @@
+# Archivos de Android Studio / IntelliJ
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
+.idea/
+
+# Gradle
+.gradle/
+build/
 /build
+/app/build
+
+# Kotlin
+.kotlin/
+
+# Configuración local de cada computador (ruta del SDK)
+local.properties
+
+# Archivos generados
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+*.apk
+*.aab
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
